@@ -1,0 +1,26 @@
+syntax = "proto3";
+option go_package = ".;protos";
+
+import "user.proto";
+
+// A file (eg PDF, presentation, document) a user attached to a scan. Access
+// to these mirrors access to the scan itself
+message ScanFile
+{
+    string id = 1; // @gotags: bson:"_id,omitempty"
+    string scanId = 2;
+    string name = 3;
+    string description = 4;
+    string contentType = 5;
+    uint64 sizeBytes = 6;
+
+    string creatorUserId = 7;
+    uint32 createdUnixSec = 8;
+    uint32 modifiedUnixSec = 9;
+
+    // Where the API stored the file, not sent to clients
+    string storagePath = 10;
+
+    // Only sent out by API, not stored in DB this way
+    UserInfo creator = 11; // @gotags: bson:"-"
+}

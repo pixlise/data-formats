@@ -1,0 +1,45 @@
+syntax = "proto3";
+option go_package = ".;protos";
+
+import "scan-file.proto";
+
+// NOTE: File contents are transferred over HTTP:
+// Upload:   PUT /scan-files?scan=<scanId>&filename=<name> (requires edit access to scan)
+// Download: GET /scan-files/download/<scanId>/<fileId> (requires view access to scan)
+
+// Lists files attached to a scan. User must be able to view the scan
+// requires(NONE)
+message ScanFileListReq
+{
+    string scanId = 1;
+}
+
+message ScanFileListResp
+{
+    repeated ScanFile files = 1;
+}
+
+// Renames a file or changes its description. User must be able to edit the scan
+// requires(EDIT_SCAN)
+message ScanFileWriteReq
+{
+    string id = 1;
+    string name = 2;
+    string description = 3;
+}
+
+message ScanFileWriteResp
+{
+    ScanFile file = 1;
+}
+
+// User must be able to edit the scan
+// requires(EDIT_SCAN)
+message ScanFileDeleteReq
+{
+    string id = 1;
+}
+
+message ScanFileDeleteResp
+{
+}
