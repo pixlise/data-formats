@@ -297,9 +297,9 @@ func writeGo(allMsgTypes []string, sortedMsgs []string, msgs map[string]msgTypes
 
 import (
 	"fmt"
-	protos "github.com/pixlise/core/v4/generated-protos"
-	"github.com/pixlise/core/v4/api/ws/wsHelpers"
-	wsHandler "github.com/pixlise/core/v4/api/ws/handlers"
+	protos "github.com/pixlise/core/v5/generated-protos"
+	"github.com/pixlise/core/v5/api/ws/wsHelpers"
+	wsHandler "github.com/pixlise/core/v5/api/ws/handlers"
 )
 `
 	/*	goFunc += `
@@ -443,8 +443,8 @@ func generateGoHandlers(sortedMsgs []string, msgs map[string]msgTypes, goOutPath
 
 import (
 	"errors"
-	protos "github.com/pixlise/core/v4/generated-protos"
-	"github.com/pixlise/core/v4/api/ws/wsHelpers"
+	protos "github.com/pixlise/core/v5/generated-protos"
+	"github.com/pixlise/core/v5/api/ws/wsHelpers"
 )
 
 `
