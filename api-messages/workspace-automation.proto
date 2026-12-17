@@ -1,0 +1,80 @@
+syntax = "proto3";
+option go_package = ".;protos";
+
+import "scan.proto";
+import "user.proto";
+
+// Automatically creates a workspace for a newly downlinked scan by copying a template workspace and swapping
+// in the new scan, then exports products (chart images, PowerPoint slides) and attaches them to the scan as files.
+// NOTE: Generation is done by the PIXLISE client (when a user with edit access first opens the scan), the API
+// only stores the configuration and the record of what was generated for each scan
+message WorkspaceAutomation
+{
+    string id = 1; // @gotags: bson:"_id,omitempty"
+    string name = 2;
+    string description = 3;
+    bool enabled = 4;
+
+    // Workspace copied for each matching scan
+    string templateWorkspaceId = 5;
+
+    // Scans in the template workspace which are replaced by the incoming scan
+    repeated string replaceScanIds = 6;
+
+    // Which scans this runs for. If empty, any instrument
+    repeated ScanInstrument instruments = 7;
+
+    // Only scans with a time stamp at or after this time
+    uint32 minScanTimeUnixSec = 8;
+
+    // If set, only scans whose title contains this text (case insensitive)
+    string scanTitleFilter = 9;
+
+    // Products to export and attach to the scan
+    bool exportChartImages = 10;
+    bool exportPptx = 11;
+
+    // File name of the PowerPoint template uploaded for this automation, empty if none
+    string pptxTemplateName = 12;
+
+    string creatorUserId = 13;
+    uint32 createdUnixSec = 14;
+    uint32 modifiedUnixSec = 15;
+
+    // Only sent out by API, not stored in DB this way
+    UserInfo creator = 16; // @gotags: bson:"-"
+}
+
+// What happened when an automation was run for a given scan
+message WorkspaceAutomationRun
+{
+    string id = 1; // @gotags: bson:"_id,omitempty"
+    string automationId = 2;
+    string scanId = 3;
+
+    enum Status
+    {
+        UNKNOWN = 0; // https://protobuf.dev/programming-guides/dos-donts/ says specify an unknown as 0
+        RUNNING = 1;
+        COMPLETE = 2;
+        ERROR = 3;
+    }
+
+    Status status = 4;
+
+    // The generated workspace
+    string workspaceId = 5;
+
+    // Files attached to the scan
+    repeated string fileIds = 6;
+
+    // Error or warnings from the run
+    string message = 7;
+
+    string runUserId = 8;
+    uint32 startedUnixSec = 9;
+    uint32 completedUnixSec = 10;
+
+    // Only sent out by API, not stored in DB this way
+    UserInfo runUser = 11; // @gotags: bson:"-"
+}

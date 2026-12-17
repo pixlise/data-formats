@@ -60,6 +60,7 @@ import "widget-data-msgs.proto";
 import "system.proto";
 import "references-msgs.proto";
 import "repository-msgs.proto";
+import "workspace-automation-msgs.proto";
 
 
 // This is expected to appear in all Resp messages. It is
@@ -469,6 +470,16 @@ message WSMessage
         WidgetMetadataGetResp widgetMetadataGetResp = 333;
         WidgetMetadataWriteReq widgetMetadataWriteReq = 334;
         WidgetMetadataWriteResp widgetMetadataWriteResp = 335;
+        WorkspaceAutomationDeleteReq workspaceAutomationDeleteReq = 410;
+        WorkspaceAutomationDeleteResp workspaceAutomationDeleteResp = 411;
+        WorkspaceAutomationListReq workspaceAutomationListReq = 412;
+        WorkspaceAutomationListResp workspaceAutomationListResp = 413;
+        WorkspaceAutomationRunListReq workspaceAutomationRunListReq = 414;
+        WorkspaceAutomationRunListResp workspaceAutomationRunListResp = 415;
+        WorkspaceAutomationRunWriteReq workspaceAutomationRunWriteReq = 416;
+        WorkspaceAutomationRunWriteResp workspaceAutomationRunWriteResp = 417;
+        WorkspaceAutomationWriteReq workspaceAutomationWriteReq = 418;
+        WorkspaceAutomationWriteResp workspaceAutomationWriteResp = 419;
         ZenodoDOIGetReq zenodoDOIGetReq = 240;
         ZenodoDOIGetResp zenodoDOIGetResp = 241;
     }

@@ -23,4 +23,7 @@ message ScanFile
 
     // Only sent out by API, not stored in DB this way
     UserInfo creator = 11; // @gotags: bson:"-"
+
+    // Optional folder the file is shown in, empty means top level
+    string folder = 12;
 }

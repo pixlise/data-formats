@@ -1,0 +1,73 @@
+syntax = "proto3";
+option go_package = ".;protos";
+
+import "workspace-automation.proto";
+
+// NOTE: PowerPoint templates are transferred over HTTP:
+// Upload:   PUT /workspace-automation-template?id=<automationId>&filename=<name> (requires PIXLISE_ADMIN)
+// Download: GET /workspace-automation-template/download/<automationId>
+
+// requires(NONE)
+message WorkspaceAutomationListReq
+{
+}
+
+message WorkspaceAutomationListResp
+{
+    repeated WorkspaceAutomation automations = 1;
+}
+
+// Creates (if id is blank) or updates an automation
+// requires(PIXLISE_ADMIN)
+message WorkspaceAutomationWriteReq
+{
+    WorkspaceAutomation automation = 1;
+}
+
+message WorkspaceAutomationWriteResp
+{
+    WorkspaceAutomation automation = 1;
+}
+
+// Deletes the automation and its run records. Generated workspaces and files are kept
+// requires(PIXLISE_ADMIN)
+message WorkspaceAutomationDeleteReq
+{
+    string id = 1;
+}
+
+message WorkspaceAutomationDeleteResp
+{
+}
+
+// Lists runs for a scan (user must be able to view the scan), or for an automation (PIXLISE_ADMIN only)
+// requires(NONE)
+message WorkspaceAutomationRunListReq
+{
+    string scanId = 1;
+    string automationId = 2;
+}
+
+message WorkspaceAutomationRunListResp
+{
+    repeated WorkspaceAutomationRun runs = 1;
+}
+
+// Records the state of an automation run for a scan. User must be able to edit the scan. Writing RUNNING fails if
+// another user is already running it. Writing COMPLETE with a workspace id shares that workspace with everyone who
+// can view the scan
+// requires(EDIT_SCAN)
+message WorkspaceAutomationRunWriteReq
+{
+    string automationId = 1;
+    string scanId = 2;
+    WorkspaceAutomationRun.Status status = 3;
+    string workspaceId = 4;
+    repeated string fileIds = 5;
+    string message = 6;
+}
+
+message WorkspaceAutomationRunWriteResp
+{
+    WorkspaceAutomationRun run = 1;
+}

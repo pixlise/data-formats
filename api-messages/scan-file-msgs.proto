@@ -4,7 +4,7 @@ option go_package = ".;protos";
 import "scan-file.proto";
 
 // NOTE: File contents are transferred over HTTP:
-// Upload:   PUT /scan-files?scan=<scanId>&filename=<name> (requires edit access to scan)
+// Upload:   PUT /scan-files?scan=<scanId>&filename=<name>[&folder=<folder>] (requires edit access to scan)
 // Download: GET /scan-files/download/<scanId>/<fileId> (requires view access to scan)
 
 // Lists files attached to a scan. User must be able to view the scan
